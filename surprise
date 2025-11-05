@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Tulsi!</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(to bottom, #ff69b4, #f0f8ff);
+            color: #333;
+            padding: 50px;
+            margin: 0;
+            overflow: hidden; /* Prevent scroll for animations */
+        }
+        #login {
+            display: block;
+        }
+        #message {
+            display: none;
+        }
+        .message {
+            font-size: 1.5em;
+            line-height: 1.5;
+            margin: 20px auto;
+            max-width: 600px;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        .hearts {
+            font-size: 2em;
+            color: #ff1493;
+            margin-top: 20px;
+        }
+        input, button {
+            margin: 10px;
+            padding: 10px;
+            font-size: 1em;
+        }
+        /* Balloon and Cracker Animations */
+        .balloon {
+            position: absolute;
+            font-size: 2em;
+            animation: float 3s ease-in-out infinite;
+            opacity: 0;
+        }
+        .cracker {
+            position: absolute;
+            font-size: 2em;
+            animation: burst 2s ease-in-out infinite;
+            opacity: 0;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        @keyframes burst {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        /* Hide balloons/crackers initially */
+        .balloon, .cracker { display: none; }
+    </style>
+</head>
+<body>
+    <div id="login">
+        <h1>🎉 Surprise! 🎉</h1>
+        <p>Enter the password to unlock your birthday message:</p>
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="checkPassword()">Unlock</button>
+    </div>
+    <div id="message">
+        <div class="message">
+            <h1 id="title"></h1>
+            <p id="body"></p>
+            <p id="from"></p>
+        </div>
+        <div class="hearts">💖💕💗</div>
+        <!-- Balloons and Crackers -->
+        <div class="balloon" id="balloon1" style="top: 10%; left: 10%;">🎈</div>
+        <div class="balloon" id="balloon2" style="top: 20%; right: 10%;">🎈</div>
+        <div class="cracker" id="cracker1" style="bottom: 10%; left: 5%;">🎆</div>
+        <div class="cracker" id="cracker2" style="bottom: 20%; right: 5%;">🎆</div>
+        <div class="balloon" id="balloon3" style="top: 5%; left: 50%;">🎈</div>
+        <div class="cracker" id="cracker3" style="bottom: 5%; left: 50%;">🎆</div>
+        <!-- Audio Element for Music -->
+        <audio id="romanticMusic" preload="auto" loop>
+            <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+
+    <script>
+        function checkPassword() {
+            const password = document.getElementById('password').value;
+            const correctPassword = 'betuu.and.pinki'; // Change this to your chosen password!
+            if (password === correctPassword) {
+                document.getElementById('login').style.display = 'none';
+                document.getElementById('message').style.display = 'block';
+                // Start music immediately after password acceptance
+                const music = document.getElementById('romanticMusic');
+                music.play().catch(e => console.log('Autoplay blocked; user interaction needed.'));
+                startReveal();
+            } else {
+                alert('Wrong password! Try again.');
+            }
+        }
+
+        function startReveal() {
+            const title = document.getElementById('title');
+            const body = document.getElementById('body');
+            const from = document.getElementById('from');
+
+            // Step 1: Reveal title
+            setTimeout(() => {
+                title.innerText = 'Happy Birthday to my love, Tulsi!';
+            }, 500);
+
+            // Step 2: Reveal body word by word
+            const fullBody = 'I love you so much. This birthday will be your best birthday and you will keep healthy and you are so precious to me. I love you <<333...';
+            const words = fullBody.split(' ');
+            let wordIndex = 0;
+            const wordInterval = setInterval(() => {
+                if (wordIndex < words.length) {
+                    body.innerText += (wordIndex > 0 ? ' ' : '') + words[wordIndex];
+                    wordIndex++;
+                } else {
+                    clearInterval(wordInterval);
+                    // Step 3: Reveal "From Vikas"
+                    setTimeout(() => {
+                        from.innerText = 'From Vikas';
+                        // Step 4: Show balloons and crackers
+                        showCelebrations();
+                    }, 1000);
+                }
+            }, 300); // Adjust speed (300ms per word)
+        }
+
+        function showCelebrations() {
+            const balloons = document.querySelectorAll('.balloon');
+            const crackers = document.querySelectorAll('.cracker');
+            balloons.forEach(balloon => {
+                balloon.style.display = 'block';
+                balloon.style.opacity = '1';
+            });
+            crackers.forEach(cracker => {
+                cracker.style.display = 'block';
+                cracker.style.opacity = '1';
+            });
+        }
+    </script>
+</body>
+</html>
